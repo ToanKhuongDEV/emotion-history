@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legend dot item reused 5x in layout_mood_calendar -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layout_marginEnd="10dp">
+
+    <View
+        android:id="@+id/v_legend_dot"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:background="@drawable/bg_mood_cell_normal"
+        android:layout_marginEnd="4dp" />
+
+    <TextView
+        android:id="@+id/tv_legend_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mood"
+        android:textSize="10sp"
+        android:fontFamily="@font/inter"
+        android:maxLines="1"
+        android:includeFontPadding="false"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+</LinearLayout>

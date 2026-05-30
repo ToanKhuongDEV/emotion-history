@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Add Entry screen — Phase 2 rebuild (ADD-01..08)
+    Layout order: DateSection → PromptChips → TextInputLayout → EditorToolbar
+                  → DualSaveButtons → ProgressBar/loading/error → SuggestionCard → GrowthCard
+    IDs preserved: toolbar, til_content, et_content, btn_analyze,
+                   progress_bar, tv_loading_message, tv_error
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurfaceContainerLow">
+
+    <!-- AppBar: shadow-free surface bar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurfaceContainerLow"
+        app:elevation="0dp"
+        android:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorSurfaceContainerLow"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:navigationIconTint="?attr/colorOnSurface"
+            app:titleTextAppearance="@style/TextAppearance.EmotionDiary.TitleLarge"
+            app:titleTextColor="?attr/colorOnSurface" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_padding_horizontal"
+            android:paddingEnd="@dimen/screen_padding_horizontal"
+            android:paddingTop="@dimen/space_8"
+            android:paddingBottom="@dimen/space_8">
+
+            <!-- ADD-01: Date header — "Hôm nay, dd tháng M" set in Activity -->
+            <TextView
+                android:id="@+id/tv_date_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_3"
+                android:textSize="14sp"
+                android:fontFamily="@font/inter"
+                android:textColor="?attr/colorPrimary"
+                android:letterSpacing="0.04"
+                android:textAllCaps="true" />
+
+            <!-- ADD-02: Prompt chips — stacked vertically, one per row, pill-style -->
+            <LinearLayout
+                android:id="@+id/layout_prompt_chips"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="@dimen/space_4">
+
+                <!-- Chip 1: Happy / Yellow — secondaryContainer -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_prompt_1"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/chip_height"
+                    android:layout_marginBottom="@dimen/chip_vertical_gap"
+                    android:text="@string/chip_prompt_smile"
+                    android:textSize="14sp"
+                    android:checkable="false"
+                    app:chipIcon="@drawable/ic_lightbulb"
+                    app:chipIconTint="?attr/colorOnPrimaryContainer"
+                    app:chipIconVisible="true"
+                    app:chipBackgroundColor="?attr/colorPrimaryContainer"
+                    app:chipStrokeWidth="0dp"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:alpha="0" />
+
+                <!-- Chip 2: Neutral / Gray-Blue — surfaceContainerLow -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_prompt_2"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/chip_height"
+                    android:layout_marginBottom="@dimen/chip_vertical_gap"
+                    android:text="@string/chip_prompt_lesson"
+                    android:textSize="14sp"
+                    android:checkable="false"
+                    app:chipIcon="@drawable/ic_psychology"
+                    app:chipIconTint="?attr/colorOnSurface"
+                    app:chipIconVisible="true"
+                    app:chipBackgroundColor="?attr/colorSurfaceContainerLow"
+                    app:chipStrokeWidth="0dp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:alpha="0" />
+
+                <!-- Chip 3: Calm / TertiaryContainer — distinct calming tone -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_prompt_3"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/chip_height"
+                    android:text="@string/chip_prompt_peace"
+                    android:textSize="14sp"
+                    android:checkable="false"
+                    app:chipIcon="@drawable/ic_self_improvement"
+                    app:chipIconTint="?attr/colorOnTertiaryContainer"
+                    app:chipIconVisible="true"
+                    app:chipBackgroundColor="?attr/colorTertiaryContainer"
+                    app:chipStrokeWidth="0dp"
+                    android:textColor="?attr/colorOnTertiaryContainer"
+                    android:alpha="0" />
+
+            </LinearLayout>
+
+            <!-- Diary content input: tonal surface level 3 for clear field visibility in dark/light -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_content"
+                style="@style/Widget.Material3.TextInputLayout.FilledBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_diary_content"
+                app:counterEnabled="true"
+                app:counterMaxLength="500"
+                app:boxBackgroundColor="?attr/colorSurfaceContainerLowest"
+                app:boxCornerRadiusTopStart="@dimen/corner_radius_md"
+                app:boxCornerRadiusTopEnd="@dimen/corner_radius_md"
+                app:boxCornerRadiusBottomStart="@dimen/corner_radius_md"
+                app:boxCornerRadiusBottomEnd="@dimen/corner_radius_md"
+                app:boxStrokeWidth="0dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxStrokeColor="?attr/colorPrimary"
+                app:hintTextColor="?attr/colorOnSurfaceVariant"
+                app:counterTextColor="?attr/colorOnSurfaceVariant"
+                app:counterOverflowTextColor="?attr/colorError">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="10"
+                    android:gravity="top|start"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/inter"
+                    android:lineSpacingMultiplier="1.6"
+                    android:textColor="?attr/colorOnSurface" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ADD-04: EditorToolbar — 📎 no-op + 😊 mood picker trigger -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/space_2"
+                android:layout_marginBottom="@dimen/space_4">
+
+                <!-- 📎 Attachment placeholder — no-op, FUT-03 -->
+                <TextView
+                    android:id="@+id/btn_attachment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/space_2"
+                    android:text="📎"
+                    android:textSize="22sp"
+                    android:contentDescription="@string/cd_btn_attachment"
+                    android:clickable="false"
+                    android:focusable="false" />
+
+                <!-- 😊 Mood picker trigger — text updates to selected emoji (D-03, D-15) -->
+                <TextView
+                    android:id="@+id/btn_emoji_picker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_1"
+                    android:padding="@dimen/space_2"
+                    android:text="😊"
+                    android:textSize="22sp"
+                    android:contentDescription="@string/cd_btn_emoji_picker"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless" />
+
+            </LinearLayout>
+
+            <!-- ADD-06/D-05: Dual save buttons side-by-side, equal weight -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- D-06/D-07: Direct save — GONE in edit mode -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_save_direct"
+                    style="@style/Widget.EmotionDiary.Button.Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_weight="1"
+                    android:text="@string/action_save_diary" />
+
+                <!-- AI analyze — existing, preserved; marginStart only when btn_save_direct visible -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_analyze"
+                    style="@style/Widget.EmotionDiary.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/space_2"
+                    android:text="@string/action_analyze_ai"
+                    app:icon="@drawable/ic_analyze"
+                    app:iconGravity="textStart" />
+
+            </LinearLayout>
+
+            <!-- Loading indicator — preserved, GONE by default -->
+            <ProgressBar
+                android:id="@+id/progress_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/space_4"
+                android:indeterminateTint="?attr/colorPrimary"
+                android:visibility="gone" />
+
+            <!-- Loading status message — preserved, GONE by default -->
+            <TextView
+                android:id="@+id/tv_loading_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_1"
+                android:gravity="center"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <!-- Inline error — preserved, GONE by default -->
+            <TextView
+                android:id="@+id/tv_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:textColor="?attr/colorError"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <!-- ADD-07: SuggestionCard — surfaceContainerLow background (D-11, D-12) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_suggestion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_6"
+                app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/corner_radius_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_inner_padding">
+
+                    <!-- Header: lightbulb icon + title -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="@dimen/space_2">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_lightbulb"
+                            android:tint="?attr/colorPrimary"
+                            android:contentDescription="@null" />
+
+                        <TextView
+                            android:id="@+id/tv_suggestion_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_2"
+                            android:text="@string/suggestion_card_title"
+                            android:textAppearance="@style/TextAppearance.EmotionDiary.TitleMedium"
+                            android:textColor="?attr/colorOnSurface" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_suggestion_tip"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/suggestion_card_tip"
+                        android:textAppearance="@style/TextAppearance.EmotionDiary.BodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ADD-08: GrowthCard — tertiaryContainer background (D-09) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_growth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                app:cardBackgroundColor="?attr/colorSecondaryContainer"
+                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/corner_radius_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_inner_padding">
+
+                    <!-- Header: sprout icon + title -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="@dimen/space_2">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_sprout"
+                            android:tint="?attr/colorOnSecondaryContainer"
+                            android:contentDescription="@null" />
+
+                        <TextView
+                            android:id="@+id/tv_growth_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_2"
+                            android:text="@string/growth_card_title"
+                            android:textAppearance="@style/TextAppearance.EmotionDiary.TitleMedium"
+                            android:textColor="?attr/colorOnSecondaryContainer" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_growth_motivation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/growth_card_motivation"
+                        android:textAppearance="@style/TextAppearance.EmotionDiary.BodyMedium"
+                        android:textColor="?attr/colorOnSecondaryContainer" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    ════════════════════════════════════════════════════════════════
+     Emotion Diary AI — Design System Color Palette
+     Source: DESIGN.md (Stitch project 7562889840506237275)
+     Mood mapping:
+       BINH_THUONG (Normal) → primary  (calm blue)
+       VUI         (Happy)  → secondary (warm amber)
+       CANG_THANG  (Stress) → tertiary  (soft purple)
+       BUON        (Sad)    → surface_variant (muted grey-teal)
+    ════════════════════════════════════════════════════════════════
+    -->
+
+    <!-- ── Primary · Calm Blue (NORMAL mood & brand anchor) ── -->
+    <color name="md_theme_light_primary">#116A63</color>
+    <color name="md_theme_light_onPrimary">#F7FFFC</color>
+    <color name="md_theme_light_primaryContainer">#B9E9DF</color>
+    <color name="md_theme_light_onPrimaryContainer">#063B36</color>
+
+    <!-- ── Secondary · Warm Amber (HAPPY mood) ── -->
+    <color name="md_theme_light_secondary">#9B4E35</color>
+    <color name="md_theme_light_onSecondary">#FFF8F5</color>
+    <color name="md_theme_light_secondaryContainer">#FFD9C9</color>
+    <color name="md_theme_light_onSecondaryContainer">#5C2414</color>
+
+    <!-- ── Tertiary · Soft Purple (STRESSED mood) ── -->
+    <color name="md_theme_light_tertiary">#5B5AA8</color>
+    <color name="md_theme_light_onTertiary">#FBF8FF</color>
+    <color name="md_theme_light_tertiaryContainer">#DDE0FF</color>
+    <color name="md_theme_light_onTertiaryContainer">#27285F</color>
+
+    <!-- ── Error ── -->
+    <color name="md_theme_light_error">#B23A48</color>
+    <color name="md_theme_light_onError">#FFF7F6</color>
+    <color name="md_theme_light_errorContainer">#FFD6DB</color>
+    <color name="md_theme_light_onErrorContainer">#70131E</color>
+
+    <!-- ── Background ── -->
+    <color name="md_theme_light_background">#F4FAF7</color>
+    <color name="md_theme_light_onBackground">#203431</color>
+
+    <!-- ── Surface Tonal Stack (Tonal Layering — NO shadow system) ──
+         Level 0  · canvas      · surface                  #F6FAFE  (page bg)
+         Level 1  · sections    · surfaceContainerLow       #DCE8F5  (visible tint)
+         Level 2  · cards       · surfaceContainer          #D1DFEF  (deeper)
+         Level 3  · inputs      · surfaceContainerHigh      #C7D8EA  (form fields)
+         Level 4  · search/tag  · surfaceContainerHighest   #BCCFE4  (highest)
+         Cards on Level 1 or 0: surfaceContainerLowest=#FFFFFF (white card on tinted bg)
+    ── -->
+    <color name="md_theme_light_surface">#F4FAF7</color>
+    <color name="md_theme_light_onSurface">#203431</color>
+    <color name="md_theme_light_surfaceVariant">#DDEAE4</color>
+    <color name="md_theme_light_onSurfaceVariant">#52635F</color>
+    <color name="md_theme_light_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md_theme_light_surfaceContainerLow">#EAF4EF</color>
+    <color name="md_theme_light_surfaceContainer">#DDECE5</color>
+    <color name="md_theme_light_surfaceContainerHigh">#D1E3DC</color>
+    <color name="md_theme_light_surfaceContainerHighest">#C5DAD2</color>
+
+    <!-- ── Inverse ── -->
+    <color name="md_theme_light_inverseSurface">#0A0F12</color>
+    <color name="md_theme_light_inverseOnSurface">#999DA1</color>
+    <color name="md_theme_light_inversePrimary">#8EDBD0</color>
+
+    <!-- ── Outline ── -->
+    <color name="md_theme_light_outline">#6F817C</color>
+    <color name="md_theme_light_outlineVariant">#B4C5BF</color>
+    <!-- Ghost Border: outlineVariant at ~20% alpha — DESIGN.md §4 "Ghost Border Fallback".
+         Hex: #35 = 21% alpha. Use as app:strokeColor on MaterialCardView.
+         Never use 100% opaque borders — only this ghost border or tonal layering. -->
+    <color name="ghost_border">#3AB4C5BF</color>
+
+    <!-- ──────────────────────────────────────────────────────────
+         Mood Semantic Aliases
+         Used directly in layouts and adapters for mood-colour logic
+    ────────────────────────────────────────────────────────────── -->
+    <!-- BINH_THUONG / Normal → primary blue family -->
+    <color name="mood_normal_container">#B9E9DF</color>
+    <color name="mood_normal_on_container">#063B36</color>
+    <!-- VUI / Happy → secondary amber family -->
+    <color name="mood_happy_container">#FFE7A8</color>
+    <color name="mood_happy_on_container">#604200</color>
+    <!-- BUON / Sad → surface-variant muted teal-grey -->
+    <color name="mood_sad_container">#D7E2EC</color>
+    <color name="mood_sad_on_container">#394B59</color>
+    <!-- CANG_THANG / Stressed → tertiary purple family -->
+    <color name="mood_stressed_container">#DDE0FF</color>
+    <color name="mood_stressed_on_container">#27285F</color>
+
+    <!-- ── Gradient endpoints (referenced by bg_gradient_primary.xml) ── -->
+    <color name="gradient_primary_start">#116A63</color>
+    <color name="gradient_primary_end">#7ED8C9</color>
+
+    <!-- ── Utility ── -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <!-- Search input background — light mode: surfaceContainerHighest -->
+    <color name="search_input_bg">#C5DAD2</color>
+    <!-- Launcher icon -->
+    <color name="ic_launcher_background">#E9FAF4</color>
+</resources>

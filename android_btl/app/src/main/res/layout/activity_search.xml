@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Search screen — DESIGN.md alignment:
+      • Background: surface (#F6FAFE) — canvas level 0
+      • AppBar: 0 elevation, surface-coloured, no shadow
+      • Search input: bare EditText preserved (SearchActivity uses EditText, not TextInputLayout)
+                      styled with surfaceContainerHighest background + rounded corners
+      • Filter chips: Chip type preserved (SearchActivity.kt uses Chip not TextView)
+                      styled with brand palette colours per DESIGN.md mood tokens
+      • NO separator/divider lines between search bar and chip row
+      • Result list: same item_diary_entry.xml, no changes needed
+      • Empty state: styled tonal text, no harsh colours
+
+    IDs preserved (exact match to SearchActivity.kt):
+      toolbar, et_search, rv_search_results, layout_search_empty,
+      chip_all, chip_vui, chip_buon, chip_tuc_gian, chip_so_hai,
+      chip_cang_thang, chip_binh_thuong, chip_khac
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
+
+    <!-- AppBar: 0 elevation, surface-coloured -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        android:elevation="0dp"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="?attr/colorOnSurface"
+        app:title="@string/title_search"
+        app:titleTextAppearance="@style/TextAppearance.EmotionDiary.TitleLarge"
+        app:titleTextColor="?attr/colorOnSurface" />
+
+    <!-- Search bar container: surfaceContainerHighest bg, 16dp corners -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding_horizontal"
+        android:paddingEnd="@dimen/screen_padding_horizontal"
+        android:paddingTop="@dimen/space_3"
+        android:paddingBottom="@dimen/space_3"
+        android:background="?attr/colorSurface">
+
+        <!--
+            Search EditText: bare EditText preserved per SearchActivity.kt
+            Styled with surface tonal background, no underline, rounded corners
+        -->
+        <EditText
+            android:id="@+id/et_search"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_search_input"
+            android:paddingStart="@dimen/space_4"
+            android:paddingEnd="@dimen/space_4"
+            android:hint="@string/hint_search"
+            android:textColorHint="?attr/colorOnSurfaceVariant"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="15sp"
+            android:fontFamily="@font/inter"
+            android:inputType="text"
+            android:imeOptions="actionSearch"
+            android:singleLine="true" />
+
+    </LinearLayout>
+
+    <!-- Mood filter chips — NO separator line, container colour provides separation -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingTop="@dimen/space_1"
+        android:paddingBottom="@dimen/space_2"
+        android:background="?attr/colorSurface">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/screen_padding_horizontal"
+            android:paddingEnd="@dimen/screen_padding_horizontal"
+            android:gravity="center_vertical">
+
+            <!-- chip_all: no mood filter — color set in SearchActivity -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_all"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_2"
+                android:text="Tất cả"
+                android:textSize="12sp"
+                app:chipStrokeWidth="0dp"
+                app:checkedIconVisible="false"
+                app:chipCornerRadius="@dimen/corner_radius_chip"
+                android:checked="true" />
+
+            <!-- chip_vui: happy — color set in SearchActivity -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_vui"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_2"
+                android:text="Vui"
+                android:textSize="12sp"
+                app:chipStrokeWidth="0dp"
+                app:checkedIconVisible="false"
+                app:chipCornerRadius="@dimen/corner_radius_chip" />
+
+            <!-- chip_buon: sad — color set in SearchActivity -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_buon"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_2"
+                android:text="Buồn"
+                android:textSize="12sp"
+                app:chipStrokeWidth="0dp"
+                app:checkedIconVisible="false"
+                app:chipCornerRadius="@dimen/corner_radius_chip" />
+
+            <!-- chip_tuc_gian: anger — color set in SearchActivity -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_tuc_gian"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_2"
+                android:text="Tức giận"
+                android:textSize="12sp"
+                app:chipStrokeWidth="0dp"
+                app:checkedIconVisible="false"
+                app:chipCornerRadius="@dimen/corner_radius_chip" />
+
+            <!-- chip_so_hai: fear — color set in SearchActivity -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_so_hai"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_2"
+                android:text="Sợ hãi"
+                android:textSize="12sp"
+                app:chipStrokeWidth="0dp"
+                app:checkedIconVisible="false"
+                app:chipCornerRadius="@dimen/corner_radius_chip" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_cang_thang"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_2"
+                android:text="Căng thẳng"
+                android:textSize="12sp"
+                app:chipStrokeWidth="0dp"
+                app:checkedIconVisible="false"
+                app:chipCornerRadius="@dimen/corner_radius_chip" />
+
+            <!-- chip_binh_thuong: normal — color set in SearchActivity -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_binh_thuong"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_2"
+                android:text="Bình thường"
+                android:textSize="12sp"
+                app:chipStrokeWidth="0dp"
+                app:checkedIconVisible="false"
+                app:chipCornerRadius="@dimen/corner_radius_chip" />
+
+            <!-- chip_khac: other — color set in SearchActivity -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_khac"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Khác"
+                android:textSize="12sp"
+                app:chipStrokeWidth="0dp"
+                app:checkedIconVisible="false"
+                app:chipCornerRadius="@dimen/corner_radius_chip" />
+
+        </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <!-- Results list -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_search_results"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="@dimen/screen_padding_horizontal"
+        android:paddingEnd="@dimen/screen_padding_horizontal"
+        android:paddingTop="@dimen/space_2"
+        android:paddingBottom="@dimen/space_4"
+        android:clipToPadding="false"
+        android:visibility="gone" />
+
+    <!-- Empty state -->
+    <LinearLayout
+        android:id="@+id/layout_search_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="@dimen/space_8"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Không tìm thấy kết quả"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:textColor="?attr/colorOnSurface"
+            android:textAlignment="center" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:text="Thử tìm kiếm với từ khóa khác"
+            android:textSize="15sp"
+            android:fontFamily="@font/inter"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:lineSpacingMultiplier="1.5"
+            android:textAlignment="center" />
+
+    </LinearLayout>
+
+    <!-- BottomNav: pinned bottom -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface"
+        app:menu="@menu/bottom_nav_menu"
+        app:itemIconTint="@color/bottom_nav_item_color"
+        app:itemTextColor="@color/bottom_nav_item_color"
+        app:labelVisibilityMode="labeled" />
+
+</LinearLayout>
+

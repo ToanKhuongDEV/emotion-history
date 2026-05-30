@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Exit animation for current activity when navigating between tabs.
+    Fades out + slight scale-down for a polished "settle" feel.
+    Duration: 220ms, AccelerateQuad easing.
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/accelerate_quad">
+
+    <alpha
+        android:fromAlpha="1.0"
+        android:toAlpha="0.0"
+        android:duration="220" />
+
+</set>

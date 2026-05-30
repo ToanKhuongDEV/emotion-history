@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Detail screen — DESIGN.md alignment:
+      • Background: surface (#F6FAFE) — canvas level 0
+      • AppBar: 0 elevation, surface-coloured, no shadow
+      • NO divider lines — "No-Line Rule" enforced, vertical spacing replaces them
+      • Header card: primary-coloured background for date + mood prominence
+      • Content card: surfaceContainerLowest (#FFFFFF) — Level 2 tonal
+      • AI data section: layout_ai_data (LinearLayout, visible when AI data exists)
+      • AI null section: layout_ai_empty (LinearLayout, visible when no AI analysis)
+      • Score bar: progress tint updated by DetailActivity.applyScoreBarColor()
+      • All label text: onSurfaceVariant (small, UPPERCASE, letter-spaced)
+      • All text: onSurface (#2A343A) — no hardcoded near-black
+
+    IDs preserved (exact match to DetailActivity.kt):
+      toolbar, tv_detail_date, chip_detail_mood, tv_detail_content,
+      layout_ai_empty, chip_ai_null,
+      layout_ai_data, tv_detail_score_value, progress_detail_score,
+      tv_detail_summary, tv_detail_advice
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <!-- AppBar: 0 elevation, surface-coloured -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface"
+        app:elevation="0dp"
+        android:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorSurface"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:navigationIconTint="?attr/colorOnSurface"
+            app:titleTextAppearance="@style/TextAppearance.EmotionDiary.TitleLarge"
+            app:titleTextColor="?attr/colorOnSurface" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_padding_horizontal"
+            android:paddingEnd="@dimen/screen_padding_horizontal"
+            android:paddingTop="@dimen/space_4"
+            android:paddingBottom="@dimen/space_12">
+
+            <!-- ──────────────────────────────────────────────────
+                 Header card — primary blue background
+                 Shows date + mood chip prominently
+            ────────────────────────────────────────────────────── -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="@dimen/corner_radius_lg"
+                app:cardElevation="@dimen/elevation_none"
+                app:cardBackgroundColor="@color/gradient_primary_start"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/ghost_border"
+                android:background="@drawable/bg_header_gradient">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="@dimen/card_inner_padding">
+
+                    <TextView
+                        android:id="@+id/tv_detail_date"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/inter"
+                        android:letterSpacing="0.04"
+                        android:textAllCaps="true"
+                        android:textColor="?attr/colorOnPrimary" />
+
+                    <!-- Mood chip — bg/text set programmatically by applyMoodChip() -->
+                    <TextView
+                        android:id="@+id/chip_detail_mood"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/space_4"
+                        android:paddingEnd="@dimen/space_4"
+                        android:paddingTop="@dimen/space_1"
+                        android:paddingBottom="@dimen/space_1"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ──────────────────────────────────────────────────
+                 Diary content — Level 2 tonal card (surfaceContainerLowest)
+                 NO divider lines — margins provide visual separation
+            ────────────────────────────────────────────────────── -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                app:cardCornerRadius="@dimen/corner_radius_md"
+                app:cardElevation="@dimen/elevation_none"
+                app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/ghost_border">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_inner_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_diary_content"
+                        android:textSize="11sp"
+                        android:letterSpacing="0.06"
+                        android:textAllCaps="true"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:fontFamily="@font/inter"
+                        android:layout_marginBottom="@dimen/space_3" />
+
+                    <TextView
+                        android:id="@+id/tv_detail_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/inter"
+                        android:textColor="?attr/colorOnSurface"
+                        android:lineSpacingMultiplier="1.7" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_mood_exercise"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                app:cardCornerRadius="@dimen/corner_radius_md"
+                app:cardElevation="@dimen/elevation_none"
+                app:cardBackgroundColor="?attr/colorSecondaryContainer"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/ghost_border"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_inner_padding">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="@dimen/space_2">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_self_improvement"
+                            android:tint="?attr/colorOnSecondaryContainer"
+                            android:contentDescription="@null" />
+
+                        <TextView
+                            android:id="@+id/tv_mood_exercise_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_2"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:textStyle="bold"
+                            android:textColor="?attr/colorOnSecondaryContainer" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_mood_exercise_body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="15sp"
+                        android:textColor="?attr/colorOnSecondaryContainer"
+                        android:lineSpacingMultiplier="1.6" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ──────────────────────────────────────────────────
+                 AI null-state — shown when no AI analysis exists yet
+                 ID: layout_ai_empty (LinearLayout — matches DetailActivity)
+            ────────────────────────────────────────────────────── -->
+            <LinearLayout
+                android:id="@+id/layout_ai_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="@dimen/card_inner_padding"
+                android:background="@drawable/bg_card_surface_low"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tv_ai_null_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ai_null_title"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface"
+                    android:gravity="center" />
+
+                <!-- Mood chip for null state — colour set programmatically -->
+                <TextView
+                    android:id="@+id/chip_ai_null"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:paddingStart="@dimen/space_4"
+                    android:paddingEnd="@dimen/space_4"
+                    android:paddingTop="@dimen/space_1"
+                    android:paddingBottom="@dimen/space_1"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tv_ai_null_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_2"
+                    android:text="@string/ai_null_desc"
+                    android:textSize="14sp"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.5" />
+
+            </LinearLayout>
+
+            <!-- ──────────────────────────────────────────────────
+                 AI analysis data — shown when AI data exists
+                 ID: layout_ai_data (LinearLayout — matches DetailActivity)
+                 Level 1 tonal: surfaceContainerLow (#EEF4FA) provides
+                 depth against the surfaceContainerLowest content card above
+                 NO DIVIDER LINES — vertical margins separate sections
+            ────────────────────────────────────────────────────── -->
+            <LinearLayout
+                android:id="@+id/layout_ai_data"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:orientation="vertical"
+                android:padding="@dimen/card_inner_padding"
+                android:background="@drawable/bg_card_surface_low"
+                android:visibility="gone">
+
+                <!-- Score -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_score"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.06"
+                    android:textAllCaps="true"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:fontFamily="@font/inter" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="@dimen/space_2">
+
+                    <TextView
+                        android:id="@+id/tv_detail_score_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/plus_jakarta_sans"
+                        android:textColor="?attr/colorPrimary"
+                        android:layout_marginEnd="@dimen/space_3" />
+
+                    <ProgressBar
+                        android:id="@+id/progress_detail_score"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/progress_bar_height"
+                        android:layout_weight="1"
+                        android:max="200"
+                        android:progressTint="?attr/colorPrimary"
+                        android:progressBackgroundTint="?attr/colorSurfaceContainerHighest" />
+
+                </LinearLayout>
+
+                <!-- Summary — margin replaces old 1px divider line -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_6"
+                    android:text="@string/label_summary"
+                    android:textSize="12sp"
+                    android:letterSpacing="0.05"
+                    android:textAllCaps="true"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/tv_detail_summary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_2"
+                    android:textSize="15sp"
+                    android:fontFamily="@font/inter"
+                    android:textColor="?attr/colorOnSurface"
+                    android:lineSpacingMultiplier="1.6" />
+
+                <!-- Advice — margin replaces old 1px divider line -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_6"
+                    android:text="@string/label_advice"
+                    android:textSize="12sp"
+                    android:letterSpacing="0.05"
+                    android:textAllCaps="true"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/tv_detail_advice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_2"
+                    android:textSize="15sp"
+                    android:fontFamily="@font/inter"
+                    android:textColor="?attr/colorOnSurface"
+                    android:lineSpacingMultiplier="1.6" />
+
+            </LinearLayout>
+
+            <!-- ──────────────────────────────────────────────────
+                 Daily Advice card — DET-01
+                 tertiaryContainer tonal (purple), hidden when no advice
+            ────────────────────────────────────────────────────── -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_daily_advice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                app:cardCornerRadius="@dimen/corner_radius_md"
+                app:cardElevation="@dimen/elevation_none"
+                app:cardBackgroundColor="?attr/colorTertiaryContainer"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/ghost_border"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_inner_padding">
+
+                    <!-- Header row: lightbulb icon + title -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="@dimen/space_2">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_lightbulb"
+                            android:tint="?attr/colorOnTertiaryContainer"
+                            android:contentDescription="@null" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_2"
+                            android:text="@string/label_daily_advice_title"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:textStyle="bold"
+                            android:textColor="?attr/colorOnTertiaryContainer" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_detail_daily_advice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_2"
+                        android:textSize="16sp"
+                        android:textColor="?attr/colorOnTertiaryContainer"
+                        android:lineSpacingMultiplier="1.6" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

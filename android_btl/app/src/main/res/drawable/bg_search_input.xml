@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Search input background:
+    - surfaceContainerHighest fill — theme-adaptive, works in both light and dark mode
+    - No stroke/border (consistent with "No-Line" rule)
+    - Rounded corners: corner_radius_md (16dp) for smooth pill input look
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <solid android:color="@color/search_input_bg" />
+
+    <corners android:radius="@dimen/corner_radius_md" />
+
+</shape>
+

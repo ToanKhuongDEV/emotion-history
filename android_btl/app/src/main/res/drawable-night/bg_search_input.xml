@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Search input background — DARK MODE variant.
+    Uses the search_input_bg color token (surfaceContainerHighest dark = #343E42)
+    ensuring text is clearly readable on dark backgrounds.
+    No border (No-Line rule), 16dp rounded corners preserved.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <solid android:color="@color/search_input_bg" />
+
+    <corners android:radius="@dimen/corner_radius_md" />
+
+</shape>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Diary entry list item — Stitch v1.1 alignment:
+      • Card: surfaceContainerLowest (#FFFFFF) on surfaceContainerLow (#EEF4FA)
+              Level 2 tonal depth, no shadow, no divider
+      • Corner radius: corner_radius_md (16dp)
+      • Left side: mood emoji TextView 48dp — text set by adapter (e.g. 😊 🙁 😤 😐)
+      • Right side: date (onSurfaceVariant) + mood chip + content preview
+      • Mood chip: background + text colour applied programmatically by DiaryAdapter
+      • IDs preserved: tv_item_date, chip_item_mood, tv_item_content
+      • NEW VIEW (no ID needed): tv_item_mood_emoji — emoji set by adapter
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/list_item_gap"
+    android:layout_marginBottom="@dimen/list_item_gap"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardElevation="@dimen/elevation_card"
+    app:cardCornerRadius="@dimen/corner_radius_md"
+    app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/ghost_border">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/space_3"
+        android:paddingEnd="@dimen/card_inner_padding"
+        android:paddingTop="@dimen/space_4"
+        android:paddingBottom="@dimen/space_4">
+
+        <!-- Mood emoji icon — 48dp circle, text set by DiaryAdapter -->
+        <TextView
+            android:id="@+id/tv_item_mood_emoji"
+            android:layout_width="@dimen/mood_icon_size"
+            android:layout_height="@dimen/mood_icon_size"
+            android:gravity="center"
+            android:textSize="23sp"
+            android:text="😐"
+            android:background="@drawable/bg_mood_emoji_bubble"
+            android:layout_marginEnd="@dimen/space_3" />
+
+        <!-- Content column: date + mood chip (top row) + text preview -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <!-- Date label — metadata UPPERCASE with tracking -->
+            <TextView
+                android:id="@+id/tv_item_date"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textSize="11sp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:letterSpacing="0.06"
+                android:fontFamily="@font/inter"
+                android:textAllCaps="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/chip_item_mood"
+                app:layout_constraintBottom_toTopOf="@id/tv_item_content" />
+
+            <!-- Mood chip — background + text colour applied programmatically -->
+            <TextView
+                android:id="@+id/chip_item_mood"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/space_3"
+                android:paddingEnd="@dimen/space_3"
+                android:paddingTop="@dimen/space_1"
+                android:paddingBottom="@dimen/space_1"
+                android:gravity="center"
+                android:textSize="11sp"
+                android:letterSpacing="0.03"
+                app:layout_constraintEnd_toStartOf="@id/iv_item_bookmark"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Bookmark indicator icon — visible only when isPinned = true -->
+            <ImageView
+                android:id="@+id/iv_item_bookmark"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_bookmark_filled"
+                android:contentDescription="@string/cd_item_bookmarked"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Diary content preview — 2-line clamp, Inter font -->
+            <TextView
+                android:id="@+id/tv_item_content"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textSize="15sp"
+                android:fontFamily="@font/inter"
+                android:textColor="?attr/colorOnSurface"
+                android:lineSpacingMultiplier="1.6"
+                android:maxLines="3"
+                android:ellipsize="end"
+                android:layout_marginTop="@dimen/space_2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_item_date" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    ════════════════════════════════════════════════════════════════
+     Emotion Diary AI — Material3 Theme
+     Design: "Digital Sanctuary / Editorial Zen" (DESIGN.md)
+
+     TYPOGRAPHY
+     Plus Jakarta Sans (Display/Headline) + Inter (Body) — BUNDLED OFFLINE
+     Font TTF files are stored in res/font/ — no network required at runtime.
+     Font families defined in res/font/plus_jakarta_sans.xml and res/font/inter.xml
+     ─────────────────────────────────────────────────────────────────────────────
+     Plus Jakarta Sans: 400/500/600/700/800
+     Inter: 400/500/600
+    ════════════════════════════════════════════════════════════════
+    -->
+    <style name="Theme.EmotionDiary" parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- ── Primary ── -->
+        <item name="colorPrimary">@color/md_theme_light_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_light_onPrimaryContainer</item>
+
+        <!-- ── Secondary ── -->
+        <item name="colorSecondary">@color/md_theme_light_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_light_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_light_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_light_onSecondaryContainer</item>
+
+        <!-- ── Tertiary ── -->
+        <item name="colorTertiary">@color/md_theme_light_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_light_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/md_theme_light_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_light_onTertiaryContainer</item>
+
+        <!-- ── Error ── -->
+        <item name="colorError">@color/md_theme_light_error</item>
+        <item name="colorOnError">@color/md_theme_light_onError</item>
+        <item name="colorErrorContainer">@color/md_theme_light_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/md_theme_light_onErrorContainer</item>
+
+        <!-- ── Background ── -->
+        <item name="android:colorBackground">@color/md_theme_light_background</item>
+        <item name="colorOnBackground">@color/md_theme_light_onBackground</item>
+
+        <!-- ── Surface ── -->
+        <item name="colorSurface">@color/md_theme_light_surface</item>
+        <item name="colorOnSurface">@color/md_theme_light_onSurface</item>
+        <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant</item>
+
+        <!-- ── Surface Containers (Material3 1.2+) ── -->
+        <item name="colorSurfaceContainerLowest">@color/md_theme_light_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_theme_light_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/md_theme_light_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/md_theme_light_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/md_theme_light_surfaceContainerHighest</item>
+
+        <!-- ── Inverse ── -->
+        <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_light_inverseOnSurface</item>
+        <item name="colorPrimaryInverse">@color/md_theme_light_inversePrimary</item>
+
+        <!-- ── Outline ── -->
+        <item name="colorOutline">@color/md_theme_light_outline</item>
+        <item name="colorOutlineVariant">@color/md_theme_light_outlineVariant</item>
+
+        <!-- ──────────────────────────────────────────────────────
+             Typography Scale — DESIGN.md §2
+             Display / Headline → sans-serif bold (→ Plus Jakarta Sans)
+             Body / Label       → sans-serif (→ Inter)
+        ────────────────────────────────────────────────────────── -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.EmotionDiary.Display</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.EmotionDiary.Display</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.EmotionDiary.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.EmotionDiary.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.EmotionDiary.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.EmotionDiary.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.EmotionDiary.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.EmotionDiary.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.EmotionDiary.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.EmotionDiary.BodyMedium</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.EmotionDiary.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.EmotionDiary.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.EmotionDiary.LabelSmall</item>
+
+        <!-- ──────────────────────────────────────────────────────
+             Alert Dialog
+        ────────────────────────────────────────────────────────── -->
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.EmotionDiary.AlertDialog</item>
+
+        <!-- ──────────────────────────────────────────────────────
+             Toolbar / AppBar
+             No elevation — tonal layering via surface color only
+        ────────────────────────────────────────────────────────── -->
+        <item name="actionBarStyle">@style/Widget.EmotionDiary.ActionBar</item>
+        <item name="toolbarStyle">@style/Widget.EmotionDiary.Toolbar</item>
+
+        <!-- ──────────────────────────────────────────────────────
+             MaterialCardView Global Defaults
+             Ghost border (outlineVariant at 20% alpha) + 1.5dp ambient shadow.
+             Applied to ALL MaterialCardViews in the app automatically.
+             Per DESIGN.md §4: "Ghost Border Fallback" + "Ambient Shadows".
+        ────────────────────────────────────────────────────────── -->
+        <item name="materialCardViewStyle">@style/Widget.EmotionDiary.CardView</item>
+
+        <!-- ──────────────────────────────────────────────────────
+             Window transitions — applied globally to all Activities
+        ────────────────────────────────────────────────────────── -->
+        <item name="android:windowAnimationStyle">@style/Animation.EmotionDiary.Activity</item>
+
+    </style>
+
+    <!-- Activity window transition — tab-consistent cross-fade -->
+    <style name="Animation.EmotionDiary.Activity" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/fade_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/slide_fade_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_fade_exit</item>
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         Typography Styles
+    ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Display · 40sp · ExtraBold · Plus Jakarta Sans —  greeting hero text -->
+    <style name="TextAppearance.EmotionDiary.Display" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textSize">40sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+
+    <!-- Headline LG · 28sp · Bold · Plus Jakarta Sans -->
+    <style name="TextAppearance.EmotionDiary.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- Headline MD · 22sp · Bold · Plus Jakarta Sans -->
+    <style name="TextAppearance.EmotionDiary.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Headline SM · 18sp · Bold · Plus Jakarta Sans -->
+    <style name="TextAppearance.EmotionDiary.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Title LG · 18sp · SemiBold · Plus Jakarta Sans -->
+    <style name="TextAppearance.EmotionDiary.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Title MD · 16sp · SemiBold · Plus Jakarta Sans (card headers, dates) -->
+    <style name="TextAppearance.EmotionDiary.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Title SM · 14sp · Medium · Inter -->
+    <style name="TextAppearance.EmotionDiary.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Body LG · 16sp · Regular · Inter · lineHeight 1.6 → diary reading text -->
+    <style name="TextAppearance.EmotionDiary.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.6</item>
+    </style>
+
+    <!-- Body MD · 14sp · Regular · Inter -->
+    <style name="TextAppearance.EmotionDiary.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.4</item>
+    </style>
+
+    <!-- Label LG · 14sp · SemiBold · Inter (button text, action labels) -->
+    <style name="TextAppearance.EmotionDiary.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- Label MD · 12sp · SemiBold · Inter · UPPERCASE tracking — metadata -->
+    <style name="TextAppearance.EmotionDiary.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+
+    <!-- Label SM · 11sp · Medium · Inter · metadata / timestamps -->
+    <style name="TextAppearance.EmotionDiary.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         Component Overlays
+    ════════════════════════════════════════════════════════════════ -->
+
+    <style name="ThemeOverlay.EmotionDiary.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">?attr/colorPrimary</item>
+        <item name="colorSurface">?attr/colorSurfaceContainerLowest</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.EmotionDiary.Card</item>
+    </style>
+
+    <!-- AppBar / Toolbar — coloured surface background, no elevation shadow -->
+    <style name="Widget.EmotionDiary.ActionBar" parent="Widget.AppCompat.ActionBar">
+        <item name="background">?attr/colorSurface</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.EmotionDiary.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="android:elevation">0dp</item>
+        <item name="elevation">0dp</item>
+        <item name="titleTextAppearance">@style/TextAppearance.EmotionDiary.TitleLarge</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         Shape System — mirrors DESIGN.md §7
+    ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Primary button pill -->
+    <style name="Shape.EmotionDiary.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_radius_full</item>
+    </style>
+
+    <!-- Standard card -->
+    <style name="Shape.EmotionDiary.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_radius_md</item>
+    </style>
+
+    <!-- Mood card — larger radius for the "gentle" brand feel -->
+    <style name="Shape.EmotionDiary.Card.Mood" parent="Shape.EmotionDiary.Card">
+        <item name="cornerSize">@dimen/corner_radius_lg</item>
+    </style>
+
+    <!-- Input fields -->
+    <style name="Shape.EmotionDiary.Input" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_radius_sm</item>
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         Component Styles — reusable across all screens
+    ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Primary Button: pill-shaped, brand blue -->
+    <style name="Widget.EmotionDiary.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="shapeAppearance">@style/Shape.EmotionDiary.Button</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+    </style>
+
+    <!-- Outlined secondary button -->
+    <style name="Widget.EmotionDiary.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="shapeAppearance">@style/Shape.EmotionDiary.Button</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="iconTint">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Standard card: no shadow, tonal background -->
+    <style name="Widget.EmotionDiary.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLowest</item>
+        <item name="cardElevation">@dimen/elevation_card</item>
+        <item name="cardCornerRadius">@dimen/corner_radius_md</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- Global default referenced by materialCardViewStyle in Theme.EmotionDiary -->
+    <style name="Widget.EmotionDiary.CardView" parent="Widget.EmotionDiary.Card" />
+
+    <!-- Mood card: larger corner radius, coloured bg tinted by adapter -->
+    <style name="Widget.EmotionDiary.Card.Mood" parent="Widget.EmotionDiary.Card">
+        <item name="cardCornerRadius">@dimen/corner_radius_lg</item>
+    </style>
+
+    <!-- TextInputLayout — filled style per DESIGN.md input spec -->
+    <style name="Widget.EmotionDiary.TextInputLayout" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="hintTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="shapeAppearance">@style/Shape.EmotionDiary.Input</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+    </style>
+
+    <!-- Filter chip — mood selector -->
+    <style name="Widget.EmotionDiary.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">@dimen/corner_radius_chip</item>
+        <item name="chipMinHeight">@dimen/chip_height</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="chipBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="checkedIconVisible">false</item>
+    </style>
+
+</resources>

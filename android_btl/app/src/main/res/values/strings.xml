@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tâm Ký</string>
+
+    <!-- Activity titles -->
+    <string name="title_home">Tâm Ký</string>
+    <string name="title_add_entry">Ghi cảm xúc mới</string>
+    <string name="title_edit_entry">Sửa ghi chép</string>
+    <string name="title_detail">Chi tiết ghi chép</string>
+    <string name="title_ai_insight">Góc nhìn AI</string>
+    <string name="title_statistics">Nhịp cảm xúc</string>
+    <string name="title_search">Tìm ghi chép</string>
+    <string name="title_settings">Thiết lập</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Hôm nay</string>
+    <string name="nav_search">Tìm</string>
+    <string name="nav_statistics">Thống kê</string>
+    <string name="nav_settings">Cài đặt</string>
+
+    <!-- Splash -->
+    <string name="splash_title">Tâm Ký</string>
+    <string name="splash_tagline">Lắng nghe mình mỗi ngày</string>
+
+    <!-- Actions -->
+    <string name="action_write">Ghi nhật ký</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_analyze_ai">Soi chiếu bằng AI</string>
+    <string name="action_save_diary">Lưu ghi chép</string>
+    <string name="action_retry_analysis">Phân tích lại</string>
+    <string name="action_settings">Cài đặt</string>
+    <string name="action_pin">Ghim ghi chép</string>
+    <string name="action_unpin">Bỏ ghim</string>
+    <string name="action_share">Chia sẻ</string>
+    <string name="action_undo">Hoàn tác</string>
+
+    <!-- Input and states -->
+    <string name="hint_diary_content">Hôm nay trong lòng bạn có điều gì?</string>
+    <string name="error_content_empty">Bạn cần viết vài dòng trước khi lưu.</string>
+    <string name="error_analysis_failed">AI chưa phân tích được. Hãy thử lại sau nhé.</string>
+    <string name="error_network">Không kết nối được mạng. Kiểm tra internet rồi thử lại.</string>
+    <string name="msg_entry_deleted">Đã xóa ghi chép</string>
+    <string name="msg_export_success">Xuất CSV thành công: %1$s</string>
+    <string name="msg_export_failed">Xuất CSV thất bại. Vui lòng thử lại.</string>
+    <string name="msg_seed_success">Đã thêm 20 ghi chép mẫu.</string>
+    <string name="msg_seed_failed">Thêm dữ liệu mẫu thất bại.</string>
+    <string name="msg_demo_seeded">Đã thêm dữ liệu mẫu.</string>
+    <string name="share_entry_header">Tâm Ký - %1$s</string>
+    <string name="share_entry_mood">Tâm trạng: %1$s</string>
+    <string name="share_entry_summary">Tóm tắt: %1$s</string>
+
+    <!-- Empty state -->
+    <string name="empty_title">Chưa có dòng nào trong Tâm Ký</string>
+    <string name="empty_subtitle">Bắt đầu bằng một cảm xúc nhỏ, một câu thật lòng, hoặc một điều bạn muốn giữ lại.</string>
+    <string name="empty_cta">Ghi dòng đầu tiên</string>
+
+    <!-- Mood labels -->
+    <string name="mood_null">Chưa phân tích</string>
+    <string name="mood_vui">Vui</string>
+    <string name="mood_buon">Buồn</string>
+    <string name="mood_cang_thang">Căng thẳng</string>
+    <string name="mood_binh_thuong">Bình thường</string>
+    <string name="mood_tuc_gian">Tức giận</string>
+    <string name="mood_so_hai">Sợ hãi</string>
+    <string name="mood_khac">Khác</string>
+
+    <!-- AI Insight labels -->
+    <string name="label_emotion">Cảm xúc:</string>
+    <string name="label_score">Điểm cảm xúc:</string>
+    <string name="label_summary">Tóm tắt:</string>
+    <string name="label_advice">Gợi ý:</string>
+    <string name="label_diary_content">Ghi chép gốc</string>
+    <string name="label_score_card">Chỉ số cảm xúc</string>
+    <string name="label_score_range">trên thang 0-1</string>
+    <string name="label_advice_title">Gợi ý nhẹ nhàng</string>
+    <string name="label_insight_seed">Điều AI nhận ra</string>
+
+    <!-- Delete dialog -->
+    <string name="dialog_delete_title">Xóa ghi chép này?</string>
+    <string name="dialog_delete_message">Ghi chép sẽ bị xóa khỏi Tâm Ký. Bạn không thể hoàn tác sau khi rời màn hình.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_fab_add">Thêm ghi chép mới</string>
+    <string name="cd_btn_edit">Sửa ghi chép</string>
+    <string name="cd_btn_delete">Xóa ghi chép</string>
+    <string name="cd_splash_logo">Biểu tượng Tâm Ký</string>
+    <string name="cd_empty_icon">Chưa có ghi chép</string>
+    <string name="cd_search">Tìm kiếm</string>
+    <string name="cd_statistics">Thống kê</string>
+    <string name="cd_search_shortcut">Mở tìm kiếm ghi chép</string>
+    <string name="cd_btn_attachment">Đính kèm ảnh, tính năng sắp có</string>
+    <string name="cd_btn_emoji_picker">Chọn tâm trạng</string>
+    <string name="cd_mood_emoji">Biểu tượng cảm xúc</string>
+    <string name="cd_btn_pin">Ghim hoặc bỏ ghim</string>
+    <string name="cd_btn_share">Chia sẻ ghi chép</string>
+    <string name="cd_item_bookmarked">Đã ghim</string>
+
+    <!-- AI null state -->
+    <string name="ai_null_title">Chưa có góc nhìn AI</string>
+    <string name="ai_null_desc">Ghi chép này chưa được phân tích cảm xúc.</string>
+
+    <!-- Search -->
+    <string name="hint_search">Tìm theo nội dung ghi chép...</string>
+    <string name="label_sentiment_score">Điểm cảm xúc:</string>
+
+    <!-- Statistics -->
+    <string name="statistics_placeholder">Thống kê sẽ có trong phiên bản tiếp theo</string>
+    <string name="statistics_empty_insufficient">Chưa đủ dữ liệu để vẽ nhịp cảm xúc.\nHãy thêm ít nhất 2 ghi chép có phân tích AI.</string>
+    <string name="statistics_total_entries_label">Ghi chép</string>
+
+    <!-- Settings screen -->
+    <string name="settings_export_csv">Xuất CSV</string>
+    <string name="settings_export_csv_desc">Lưu toàn bộ ghi chép thành file CSV trong thư mục Downloads</string>
+    <string name="settings_reminder">Nhắc viết mỗi ngày</string>
+    <string name="settings_reminder_desc">Tâm Ký sẽ nhắc bạn dành vài phút nhìn lại cảm xúc</string>
+    <string name="settings_reminder_time_format">Giờ nhắc: %1$s:%2$s</string>
+    <string name="settings_reminder_not_set">Chưa đặt giờ nhắc</string>
+    <string name="settings_group_info">Thông tin nhóm</string>
+    <string name="settings_course">Môn học: Phát triển ứng dụng di động</string>
+    <string name="settings_members">Thành viên: Khương Xuân Toàn, Nguyễn Nam Khánh, Phạm Đức Thành</string>
+    <string name="settings_version">Phiên bản ứng dụng</string>
+    <string name="settings_seed_data">Tạo dữ liệu mẫu</string>
+    <string name="settings_seed_data_desc">Thêm 20 ghi chép mẫu để xem thử biểu đồ</string>
+    <string name="settings_theme">Giao diện</string>
+    <string name="settings_theme_light">Sáng</string>
+    <string name="settings_theme_dark">Tối</string>
+    <string name="settings_theme_system">Theo hệ thống</string>
+
+    <!-- Loading status messages -->
+    <string name="loading_analyzing_emotion">Đang đọc nhịp cảm xúc...</string>
+    <string name="loading_generating_advice">Đang viết gợi ý dành cho bạn...</string>
+
+    <!-- Prompt chips -->
+    <string name="chip_prompt_smile">Một điều làm mình nhẹ lòng là...</string>
+    <string name="chip_prompt_lesson">Hôm nay mình học được...</string>
+    <string name="chip_prompt_peace">Khoảnh khắc mình muốn giữ lại...</string>
+
+    <!-- Mood picker bottom sheet -->
+    <string name="mood_picker_title">Chọn tâm trạng gần nhất</string>
+
+    <!-- Suggestion cards -->
+    <string name="suggestion_card_title">Gợi ý mở đầu</string>
+    <string name="suggestion_card_tip">Viết về một việc nhỏ đã chạm vào bạn hôm nay: một câu nói, một lần im lặng, hoặc một khoảnh khắc yên ổn.</string>
+    <string name="growth_card_title">Điểm tựa hôm nay</string>
+    <string name="growth_card_motivation">Bạn không cần viết thật dài. Chỉ cần đủ thật để ngày hôm nay có chỗ được lắng nghe.</string>
+
+    <!-- Home -->
+    <string name="greeting_morning">Buổi sáng an lành</string>
+    <string name="greeting_afternoon">Chiều nay bạn thế nào?</string>
+    <string name="greeting_evening">Tối rồi, mình nhìn lại nhé</string>
+    <string name="home_subtitle">Một không gian nhỏ để ghi lại điều đang diễn ra bên trong bạn.</string>
+    <string name="search_shortcut_hint">Tìm lại một cảm xúc, một ngày, một câu chuyện...</string>
+    <string name="date_header_format">Hôm nay, %1$d tháng %2$d</string>
+    <string name="fab_label_add">Ghi cảm xúc</string>
+
+    <!-- Detail -->
+    <string name="label_daily_advice_title">Gợi ý hôm nay</string>
+
+    <!-- Bookmark / Pin -->
+    <string name="label_pinned_entries">Đã ghim</string>
+
+    <!-- Streak -->
+    <string name="streak_label_current">Chuỗi hiện tại</string>
+    <string name="streak_label_longest">Dài nhất</string>
+    <string name="streak_label_total">Tổng ngày</string>
+    <string name="streak_days_format">%1$d ngày</string>
+    <string name="streak_start_hint">Ghi một dòng để bắt đầu chuỗi đầu tiên.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_reminder">Nhắc viết Tâm Ký</string>
+    <string name="notification_channel_reminder_desc">Nhắc bạn ghi lại cảm xúc mỗi ngày</string>
+    <string name="notification_reminder_title">Đến giờ ghé Tâm Ký</string>
+    <string name="notification_reminder_text">Dành một phút ghi lại cảm xúc hôm nay nhé.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Icon bubble background — circular tonal container for settings icons.
+    Applied as android:background on a FrameLayout wrapping each icon.
+    Color set per icon role:
+      - Export   → primaryContainer   (#64B5F6 at 40% alpha) via bg_icon_bubble_primary.xml
+      - Reminder → secondaryContainer (#FFE087 at 40% alpha) via bg_icon_bubble_secondary.xml
+      - Group    → tertiaryContainer  (#C2A0FC at 40% alpha) via bg_icon_bubble_tertiary.xml
+      - Info     → secondaryContainer (#FFE087 at 40% alpha) — same as reminder
+    This is the PRIMARY variant.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <solid android:color="@color/md_theme_light_primaryContainer" />
+
+</shape>

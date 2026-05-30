@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Mood Calendar card — embedded in activity_statistics.xml.
+    Shows a monthly grid where each day is coloured by dominant mood.
+    IDs: tv_calendar_month_label, btn_cal_prev, btn_cal_next, grid_calendar
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_4"
+    app:cardCornerRadius="@dimen/corner_radius_md"
+    app:cardElevation="@dimen/elevation_none"
+    app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/ghost_border">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/card_inner_padding">
+
+        <!-- Header: title + month nav -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/space_3">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Lịch cảm xúc"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:textColor="?attr/colorOnSurface" />
+
+            <ImageButton
+                android:id="@+id/btn_cal_prev"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_arrow_back"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Tháng trước"
+                android:tint="?attr/colorOnSurfaceVariant" />
+
+            <TextView
+                android:id="@+id/tv_calendar_month_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_2"
+                android:layout_marginEnd="@dimen/space_2"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter"
+                android:textColor="?attr/colorOnSurface"
+                android:minWidth="80dp"
+                android:gravity="center"
+                android:text="04/2025" />
+
+            <ImageButton
+                android:id="@+id/btn_cal_next"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_arrow_forward"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Tháng sau"
+                android:tint="?attr/colorOnSurfaceVariant" />
+
+        </LinearLayout>
+
+        <!-- Day-of-week header row -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="7"
+            android:useDefaultMargins="false"
+            android:layout_marginBottom="@dimen/space_1">
+
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_columnWeight="1" android:gravity="center"
+                android:text="CN" android:textSize="11sp" android:textColor="?attr/colorOnSurfaceVariant" android:fontFamily="@font/inter" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_columnWeight="1" android:gravity="center"
+                android:text="T2" android:textSize="11sp" android:textColor="?attr/colorOnSurfaceVariant" android:fontFamily="@font/inter" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_columnWeight="1" android:gravity="center"
+                android:text="T3" android:textSize="11sp" android:textColor="?attr/colorOnSurfaceVariant" android:fontFamily="@font/inter" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_columnWeight="1" android:gravity="center"
+                android:text="T4" android:textSize="11sp" android:textColor="?attr/colorOnSurfaceVariant" android:fontFamily="@font/inter" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_columnWeight="1" android:gravity="center"
+                android:text="T5" android:textSize="11sp" android:textColor="?attr/colorOnSurfaceVariant" android:fontFamily="@font/inter" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_columnWeight="1" android:gravity="center"
+                android:text="T6" android:textSize="11sp" android:textColor="?attr/colorOnSurfaceVariant" android:fontFamily="@font/inter" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_columnWeight="1" android:gravity="center"
+                android:text="T7" android:textSize="11sp" android:textColor="?attr/colorOnSurfaceVariant" android:fontFamily="@font/inter" />
+
+        </GridLayout>
+
+        <!-- Calendar day grid — populated dynamically by StatisticsActivity -->
+        <GridLayout
+            android:id="@+id/grid_calendar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="7"
+            android:useDefaultMargins="false" />
+
+        <!-- Legend -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_3"
+            android:fillViewport="false"
+            android:fadeScrollbars="false"
+            android:overScrollMode="ifContentScrolls"
+            android:scrollbars="horizontal">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="@dimen/space_1">
+
+                <include layout="@layout/item_legend_dot" android:id="@+id/legend_vui" />
+                <include layout="@layout/item_legend_dot" android:id="@+id/legend_buon" />
+                <include layout="@layout/item_legend_dot" android:id="@+id/legend_tuc_gian" />
+                <include layout="@layout/item_legend_dot" android:id="@+id/legend_so_hai" />
+                <include layout="@layout/item_legend_dot" android:id="@+id/legend_cang_thang" />
+                <include layout="@layout/item_legend_dot" android:id="@+id/legend_binh_thuong" />
+                <include layout="@layout/item_legend_dot" android:id="@+id/legend_khac" />
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

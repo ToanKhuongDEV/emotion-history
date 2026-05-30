@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Slide down + fade out — exit animation paired with slide_up_entry.
+    Used as exitAnim in overridePendingTransition() for HomeActivity when
+    AddEntryActivity launches on top.
+    Duration: 200ms — quicker dismiss than entrance for snappy feel.
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/accelerate_quint">
+
+    <translate
+        android:fromYDelta="0%"
+        android:toYDelta="4%"
+        android:duration="200" />
+
+    <alpha
+        android:fromAlpha="1.0"
+        android:toAlpha="0.0"
+        android:duration="200" />
+
+</set>

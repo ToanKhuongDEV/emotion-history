@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    ════════════════════════════════════════════════════════════════
+     Emotion Diary AI — Design System Dimensions
+     Source: DESIGN.md (spacingScale=3 · 1rem = 16dp baseline)
+    ════════════════════════════════════════════════════════════════
+    -->
+
+    <!-- ──── Corner Radii ────
+         DESIGN.md shape scale:
+           xl   = 3rem  = 48dp  → primary buttons, pill containers
+           lg   = 2rem  = 32dp  → mood cards
+           md   = 1rem  = 16dp  → standard cards, sheets, inputs
+           sm   = 0.5rem= 8dp   → small/secondary elements
+           chip = 9999dp        → chips, tags (full pill)
+    ────────────────────────── -->
+    <dimen name="corner_radius_full">48dp</dimen>
+    <dimen name="corner_radius_lg">32dp</dimen>
+    <dimen name="corner_radius_md">16dp</dimen>
+    <dimen name="corner_radius_sm">8dp</dimen>
+    <dimen name="corner_radius_chip">999dp</dimen>
+
+    <!-- ──── Spacing Scale ────
+         space_1  = 0.25rem  = 4dp
+         space_2  = 0.5rem   = 8dp
+         space_3  = 0.75rem  = 12dp
+         space_4  = 1rem     = 16dp
+         space_6  = 1.5rem   = 24dp   (card padding "md")
+         space_8  = 2rem     = 32dp   (section breathing room)
+         space_12 = 3rem     = 48dp   (large vertical sections)
+    ────────────────────────── -->
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+    <dimen name="space_8">32dp</dimen>
+    <dimen name="space_12">48dp</dimen>
+
+    <!-- ──── Layout & Screen ──── -->
+    <dimen name="screen_padding_horizontal">16dp</dimen>
+    <dimen name="screen_padding_vertical">20dp</dimen>
+    <dimen name="content_padding">20dp</dimen>
+
+    <!-- ──── Cards ──── -->
+    <dimen name="card_margin_vertical">10dp</dimen>
+    <dimen name="card_margin_horizontal">16dp</dimen>
+    <dimen name="card_inner_padding">20dp</dimen>
+    <!-- "No-Line" rule: vertical breathing space between list items -->
+    <dimen name="list_item_gap">16dp</dimen>
+
+    <!-- ──── Components ──── -->
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="button_height_sm">44dp</dimen>
+    <dimen name="fab_margin">20dp</dimen>
+    <dimen name="icon_size_sm">20dp</dimen>
+    <dimen name="icon_size_md">24dp</dimen>
+    <dimen name="icon_size_lg">40dp</dimen>
+    <dimen name="icon_size_xl">96dp</dimen>
+    <dimen name="chip_height">48dp</dimen>
+    <!-- Vertical gap between stacked prompt chips -->
+    <dimen name="chip_vertical_gap">8dp</dimen>
+    <dimen name="progress_bar_height">8dp</dimen>
+
+    <!-- ──── AppBar ──── -->
+    <dimen name="appbar_elevation">0dp</dimen>
+
+    <!-- ──── Elevation ────
+         DESIGN.md §4: ambient shadows for card depth.
+         elevation_none  : now 1.5dp — gives cards a subtle lift over the background
+         elevation_zero  : true 0dp — only for toolbars, bottom nav (truly flush)
+         elevation_card  : same as elevation_none (alias for explicit card usage)
+         elevation_card_high : 3dp — modals, bottom sheets floating above content
+    ────────────────────────── -->
+    <dimen name="elevation_zero">0dp</dimen>
+    <dimen name="elevation_none">1.5dp</dimen>
+    <dimen name="elevation_ambient">2dp</dimen>
+    <!-- Card ambient shadow: subtle, diffused, per DESIGN.md §4 "Ambient Shadows" -->
+    <dimen name="elevation_card">1.5dp</dimen>
+    <dimen name="elevation_card_high">3dp</dimen>
+
+    <!-- ──── Phase 2+ specific dimensions ────
+         Used by layout screens from Phase 2 onward.
+    ────────────────────────── -->
+    <!-- Mood emoji icon size in diary list item (Phase 2) -->
+    <dimen name="mood_icon_size">48dp</dimen>
+    <!-- Hero mood banner height in Detail screen (Phase 4) -->
+    <dimen name="hero_banner_height">160dp</dimen>
+    <!-- Splash logo size — increased from 140dp to 200dp for better branding (Phase 5) -->
+    <dimen name="logo_size_splash">200dp</dimen>
+    <!-- Statistics summary metric card minimum height (Phase 5) -->
+    <dimen name="summary_card_min_height">80dp</dimen>
+    <!-- Settings icon bubble size (Phase 5) -->
+    <dimen name="settings_icon_bubble_size">48dp</dimen>
+    <!-- Empty state illustration size (Phase 2) -->
+    <dimen name="empty_state_icon_size">96dp</dimen>
+    <!-- Mood picker cell height — enough for emoji + label text -->
+    <dimen name="mood_cell_height">88dp</dimen>
+
+</resources>

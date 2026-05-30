@@ -1,0 +1,61 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local config
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Keystore / signing
+*.jks
+*.keystore
+keystore.properties
+
+# Generated files
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# APK / AAB outputs
+*.apk
+*.aab
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Kotlin / Java crash or temp
+hs_err_pid*
+replay_pid*
+
+# Secrets / env
+.env
+.env.*
+secret.properties
+apikey.properties
+
+# Firebase / Google services (chi gitignore nếu file này chứa config riêng tư
+# và bạn không muốn public repo)
+# google-services.json
+
+# Mac/Linux temp
+*.swp
+*.swo
+
+# Ai
+.claude
+.agent
+.codex
+stitch_emotion_diary_ai
+CLAUDE.*
+.planning

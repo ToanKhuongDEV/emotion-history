@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Item entrance animation: slide up 24px + fade in.
+    Used by DiaryAdapter for staggered list reveal.
+    Duration: 350ms, DecelerateQuint for a "settle" feel.
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/decelerate_quint">
+
+    <translate
+        android:fromYDelta="6%"
+        android:toYDelta="0%"
+        android:duration="350" />
+
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0"
+        android:duration="300" />
+
+</set>

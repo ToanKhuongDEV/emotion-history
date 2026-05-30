@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_pin"
+        android:icon="@drawable/ic_bookmark"
+        android:title="@string/cd_btn_pin"
+        android:contentDescription="@string/cd_btn_pin"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_share"
+        android:icon="@drawable/ic_share"
+        android:title="@string/cd_btn_share"
+        android:contentDescription="@string/cd_btn_share"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_edit"
+        android:icon="@drawable/ic_edit"
+        android:title="@string/cd_btn_edit"
+        android:contentDescription="@string/cd_btn_edit"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_delete"
+        android:icon="@drawable/ic_delete"
+        android:title="@string/cd_btn_delete"
+        android:contentDescription="@string/cd_btn_delete"
+        app:showAsAction="always" />
+
+</menu>

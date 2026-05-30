@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── Primary · Sky Blue (dark mode adaptation) ── -->
+    <color name="md_theme_dark_primary">#8EDBD0</color>
+    <color name="md_theme_dark_onPrimary">#073B36</color>
+    <color name="md_theme_dark_primaryContainer">#155B55</color>
+    <color name="md_theme_dark_onPrimaryContainer">#C7F4EC</color>
+    <color name="md_theme_dark_inversePrimary">#116A63</color>
+
+    <!-- ── Secondary · Golden Amber (dark adaptation) ── -->
+    <color name="md_theme_dark_secondary">#FFB8A2</color>
+    <color name="md_theme_dark_onSecondary">#5A2111</color>
+    <color name="md_theme_dark_secondaryContainer">#7C3823</color>
+    <color name="md_theme_dark_onSecondaryContainer">#FFD9C9</color>
+
+    <!-- ── Tertiary · Lavender (dark adaptation) ── -->
+    <color name="md_theme_dark_tertiary">#C5C9FF</color>
+    <color name="md_theme_dark_onTertiary">#27285F</color>
+    <color name="md_theme_dark_tertiaryContainer">#42428A</color>
+    <color name="md_theme_dark_onTertiaryContainer">#E4E6FF</color>
+
+    <!-- ── Error ── -->
+    <color name="md_theme_dark_error">#FFB3BD</color>
+    <color name="md_theme_dark_onError">#64111B</color>
+    <color name="md_theme_dark_errorContainer">#8B2430</color>
+    <color name="md_theme_dark_onErrorContainer">#FFDAD7</color>
+
+    <!-- ── Background ── -->
+    <color name="md_theme_dark_background">#101917</color>
+    <color name="md_theme_dark_onBackground">#DAE7E2</color>
+
+    <!-- ── Surface Tonal Stack (dark) ──
+         Level 0  · canvas      · surface                  #0E1416
+         Level 1  · sections    · surfaceContainerLow       #1B2427
+         Level 2  · cards       · surfaceContainer          #1F292C
+         Level 3  · inputs      · surfaceContainerHigh      #2A3336
+         Level 4  · search/tag  · surfaceContainerHighest   #343E42
+         Cards on Level 1: surfaceContainerLowest           #131B1E  (darkest bg)
+    ── -->
+    <color name="md_theme_dark_surface">#101917</color>
+    <color name="md_theme_dark_onSurface">#DAE7E2</color>
+    <color name="md_theme_dark_surfaceVariant">#354A45</color>
+    <color name="md_theme_dark_onSurfaceVariant">#A9BDB7</color>
+    <color name="md_theme_dark_surfaceContainerLowest">#14211E</color>
+    <color name="md_theme_dark_surfaceContainerLow">#1A2925</color>
+    <color name="md_theme_dark_surfaceContainer">#20322E</color>
+    <color name="md_theme_dark_surfaceContainerHigh">#2A3C37</color>
+    <color name="md_theme_dark_surfaceContainerHighest">#344842</color>
+
+    <!-- ── Inverse ── -->
+    <color name="md_theme_dark_inverseSurface">#DAE7E2</color>
+    <color name="md_theme_dark_inverseOnSurface">#243A35</color>
+
+    <!-- ── Outline ── -->
+    <color name="md_theme_dark_outline">#819891</color>
+    <color name="md_theme_dark_outlineVariant">#405650</color>
+
+    <!-- Ghost border dark: lighter alpha on dark surface -->
+    <color name="ghost_border_dark">#66819891</color>
+    <!-- Search input background — dark mode: surfaceContainerHighest -->
+    <color name="search_input_bg">#344842</color>
+</resources>

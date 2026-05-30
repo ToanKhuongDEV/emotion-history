@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Splash screen — updated brand illustration:
+      • Background: soft light gradient/glow to match the new icon artwork
+      • Logo: illustrated diary mark derived from the provided reference image
+      • Title/tagline: darkened for contrast on the lighter surface
+      • IDs preserved: iv_splash_logo, tv_splash_title
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_splash_brand_light">
+
+    <ImageView
+        android:id="@+id/iv_splash_logo"
+        android:layout_width="@dimen/logo_size_splash"
+        android:layout_height="@dimen/logo_size_splash"
+        android:src="@drawable/ic_launcher_foreground"
+        android:contentDescription="@string/cd_splash_logo"
+        app:layout_constraintBottom_toTopOf="@id/tv_splash_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.56"
+        app:layout_constraintVertical_chainStyle="packed"
+        android:layout_marginBottom="@dimen/space_4" />
+
+    <!-- App name: Plus Jakarta Sans Bold on gradient background -->
+    <TextView
+        android:id="@+id/tv_splash_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/splash_title"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/plus_jakarta_sans"
+        android:letterSpacing="0"
+        android:textColor="#203431"
+        android:layout_marginBottom="@dimen/space_2"
+        app:layout_constraintBottom_toTopOf="@id/tv_splash_tagline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/iv_splash_logo" />
+
+    <!-- Tagline: Inter regular, letter spaced, muted primary -->
+    <TextView
+        android:id="@+id/tv_splash_tagline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/splash_tagline"
+        android:textSize="15sp"
+        android:fontFamily="@font/inter"
+        android:letterSpacing="0.04"
+        android:textColor="#116A63"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_splash_title" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
