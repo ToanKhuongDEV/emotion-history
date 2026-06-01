@@ -119,7 +119,10 @@ class DetailActivity : AppCompatActivity() {
         }
 
         viewModel.deleted.observe(this) { deleted ->
-            if (deleted) finish()
+            if (deleted) {
+                setResult(RESULT_OK)
+                finish()
+            }
         }
 
         // Entrance animation for main content

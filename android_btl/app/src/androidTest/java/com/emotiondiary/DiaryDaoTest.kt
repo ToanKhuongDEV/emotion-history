@@ -73,6 +73,18 @@ class DiaryDaoTest {
     }
 
     @Test
+    fun deleteEntryById() = runBlocking {
+        val entry = DiaryEntry(date = System.currentTimeMillis(), content = "To delete by id")
+        val id = dao.insert(entry).toInt()
+
+        val deletedRows = dao.deleteById(id)
+        val afterDelete = dao.getEntryById(id)
+
+        assertEquals(1, deletedRows)
+        assertNull("Entry should be null after deleteById", afterDelete)
+    }
+
+    @Test
     fun updateEntry() = runBlocking {
         val entry = DiaryEntry(date = System.currentTimeMillis(), content = "Original")
         val id = dao.insert(entry)

@@ -41,7 +41,19 @@ class DiaryRepository(private val dao: DiaryEntryDao) {
      */
     suspend fun delete(entry: DiaryEntry) =
         withContext(Dispatchers.IO) {
-            dao.delete(entry)
+            if (entry.id > 0) {
+                dao.deleteById(entry.id)
+            } else {
+                dao.delete(entry)
+            }
+        }
+
+    /**
+     * Delete a diary entry by id. Returns true when a row was removed.
+     */
+    suspend fun deleteById(id: Int): Boolean =
+        withContext(Dispatchers.IO) {
+            id > 0 && dao.deleteById(id) > 0
         }
 
     /**

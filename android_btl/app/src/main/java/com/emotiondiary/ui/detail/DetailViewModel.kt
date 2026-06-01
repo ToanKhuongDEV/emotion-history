@@ -19,7 +19,10 @@ class DetailViewModel(private val repository: DiaryRepository) : ViewModel() {
     private val _deleted = MutableLiveData<Boolean>()
     val deleted: LiveData<Boolean> = _deleted
 
+    private var loadedEntryId: Int = 0
+
     fun loadEntry(id: Int) {
+        loadedEntryId = id
         viewModelScope.launch {
             _entry.value = repository.getEntryById(id)
         }
@@ -27,8 +30,9 @@ class DetailViewModel(private val repository: DiaryRepository) : ViewModel() {
 
     fun delete() {
         viewModelScope.launch {
-            _entry.value?.let {
-                repository.delete(it)
+            val id = _entry.value?.id ?: loadedEntryId
+            if (id > 0) {
+                repository.deleteById(id)
                 _deleted.value = true
             }
         }

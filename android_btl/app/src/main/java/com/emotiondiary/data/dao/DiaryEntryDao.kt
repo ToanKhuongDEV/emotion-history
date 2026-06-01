@@ -33,6 +33,13 @@ interface DiaryEntryDao {
     suspend fun delete(entry: DiaryEntry)
 
     /**
+     * Delete an entry by primary key. Returns the number of rows deleted.
+     * This is safer for UI flows where only the id is guaranteed to be fresh.
+     */
+    @Query("DELETE FROM diary_entries WHERE id = :id")
+    suspend fun deleteById(id: Int): Int
+
+    /**
      * Returns all diary entries ordered newest first (DESC by date epoch ms).
      * LiveData — Room automatically queries on a background thread. (D-14)
      */

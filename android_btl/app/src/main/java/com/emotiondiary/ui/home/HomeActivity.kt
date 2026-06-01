@@ -98,6 +98,13 @@ class HomeActivity : BaseNavActivity() {
 
             override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
                 val position = viewHolder.bindingAdapterPosition
+                if (position == RecyclerView.NO_POSITION || position >= adapter.currentList.size) {
+                    val fallbackPosition = viewHolder.absoluteAdapterPosition
+                    if (fallbackPosition != RecyclerView.NO_POSITION) {
+                        adapter.notifyItemChanged(fallbackPosition)
+                    }
+                    return
+                }
                 val deletedEntry = adapter.currentList[position]
 
                 // Haptic feedback for swipe
